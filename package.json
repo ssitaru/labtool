@@ -19,5 +19,10 @@
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"svelte": "^5.57.3",
 		"vite": "^8.3.8"
+	},
+	"dependencies": {
+		"bcrypt": "^6.0.0",
+		"dotenv": "^18.0.10",
+		"mysql2": "^3.26.6"
 	}
 }

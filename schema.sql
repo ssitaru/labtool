@@ -1,0 +1,2 @@
+CREATE TABLE LabRequest (id int auto_increment, patientId varchar(256), clinicalContext text, requestTimestamp datetime default now(), requestingUser varchar(256), primary key(id));
+CREATE TABLE LabReport (id int auto_increment, status varchar(256), resultTimestamp datetime, reportText text, requestId int, primary key(id), foreign key (requestId) references LabRequest(id));

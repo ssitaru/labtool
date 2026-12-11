@@ -2,11 +2,10 @@
 
 ## Install
 
-If you're seeing this, you've probably already done this step. Congrats!
+Create the database schema (create the database ```labtool``` first)
 
 ```sh
-# create a new project
-npx sv create my-app
+mysql -u root -D labtool -p < schema.sql
 ```
 
 To recreate this project with the same configuration:
