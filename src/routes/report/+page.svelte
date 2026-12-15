@@ -1,0 +1,41 @@
+<script>
+    import { page } from '$app/state';
+
+    async function deleteReport(id)
+    {
+        if(!confirm('Delete this report?'))
+        {
+            return;
+        }
+        const res = await fetch(`/api/reports/delete/${id}`, {method: 'POST'});
+        if(res.ok)
+        {
+            location.reload();
+        }
+        else
+        {
+            alert(`Failed to delete report (${res.status})`);
+        }
+    }
+</script>
+
+<h1>Lab Reports</h1>
+<div><a href="/report/new"><button>New Report</button></a></div>
+<div class="grid">
+    {#each page.data.data as report}
+        <div class="tile">
+            <h2>Report {report.id}</h2>
+            <ul>
+                <li><b>Status:</b> {report.status}</li>
+                <li><b>Report:</b> {report.reportText}</li>
+                <li><b>Request ID:</b> {report.requestId}</li>
+                <li><b>Result:</b> {report.resultTimestamp}</li>
+            </ul>
+            <div>
+                <button onclick={() => location.href = `/report/view/${report.id}`}>View</button>
+                <button onclick={() => location.href = `/report/edit/${report.id}`}>Edit</button>
+                <button onclick={() => deleteReport(report.id)}>Delete</button>
+            </div>
+        </div>
+    {/each}
+</div>

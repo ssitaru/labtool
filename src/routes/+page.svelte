@@ -1,2 +1,7 @@
 <h1>Welcome to labtool</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+<div>
+    <ul>
+        <li><a href="/request">Requests</a></li>
+        <li><a href="/report">Reports</a></li>
+    </ul>
+</div>

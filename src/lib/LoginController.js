@@ -12,7 +12,7 @@ let sessions = [];
 
 export function checkUserLoggedIn(v_sessionid)
 {
-    console.log(sessions);
+    //console.log(sessions);
 
     const sess = sessions.find(s => s.sessionid == v_sessionid);
     if(!sess)
@@ -23,6 +23,11 @@ export function checkUserLoggedIn(v_sessionid)
     {
         return sess;
     }
+}
+
+export function performLogOut(v_sessionid)
+{
+    sessions = sessions.filter(s => s.sessionid !== v_sessionid);
 }
 
 export function performLogIn(v_username, v_password)
@@ -36,7 +41,7 @@ export function performLogIn(v_username, v_password)
     {
         const sessionObj = {sessionid: crypto.randomUUID(), username: v_username, role: u.role, timestamp: Date.now()};
         sessions = [...sessions, sessionObj];
-        console.log(`login ${JSON.stringify(sessionObj)}`);
+        //console.log(`login ${JSON.stringify(sessionObj)}`);
         return sessionObj;
     }
     else 

@@ -9,12 +9,12 @@ export const actions = {
         try {
             const sess = performLogIn(data.get('username'), data.get('password'));
             cookies.set('sessionid', sess.sessionid);
-            redirect(303, '/');
         }
         catch(e)
         {
             console.error(e);
             return {error: e.message};
         }
+        redirect(303, '/');
 	}
 };

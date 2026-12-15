@@ -1,4 +1,32 @@
+body {
+    width: 60%;
+    margin-left: auto;
+    margin-right: auto;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
 form label 
 {
     display: block;
+}
+
+.grid
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.tile
+{
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.tile ul
+{
+    margin: 0.5rem 0;
+    padding: 0;
+    list-style: none;
 }
