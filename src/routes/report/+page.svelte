@@ -1,6 +1,11 @@
 <script>
     import { page } from '$app/state';
 
+    /**
+     * Delete a report via the API, after confirmation
+     * @param {string} id - primary key of the report
+     * @returns {Promise<void>} resolves after the page reloads, or when the user cancels
+     */
     async function deleteReport(id)
     {
         if(!confirm('Delete this report?'))
@@ -10,7 +15,7 @@
         const res = await fetch(`/api/reports/delete/${id}`, {method: 'POST'});
         if(res.ok)
         {
-            location.reload();
+            window.location.reload();
         }
         else
         {
@@ -27,7 +32,9 @@
             <h2>Report {report.id}</h2>
             <ul>
                 <li><b>Status:</b> {report.status}</li>
-                <li><b>Report:</b> {report.reportText}</li>
+                <li><br></li>
+                <li><b>{report.reportText}</b></li>
+                <li><br></li>
                 <li><b>Request ID:</b> {report.requestId}</li>
                 <li><b>Result:</b> {report.resultTimestamp}</li>
             </ul>

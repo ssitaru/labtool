@@ -2,6 +2,11 @@
     import { page } from '$app/state';
     $effect: console.log(page.data);
 
+    /**
+     * Delete a request (and its linked reports) via the API, after confirmation.
+     * @param {number|string} id - primary key of the request
+     * @returns {Promise<void>} resolves after the page reloads, or when the user cancels
+     */
     async function deleteRequest(id)
     {
         if(!confirm('Delete this request? This also removes any reports linked to it.'))

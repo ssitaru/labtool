@@ -2,7 +2,12 @@ import { updateRequest } from "#lib/DataController.js";
 import { redirect } from "@sveltejs/kit";
 
 export const actions = {
-	default: async ({ params, request }) => {
+	/**
+ * POST /request/edit/[id] - update a request's data
+ * @param {{ params: {id: string}, request: Request }} context
+ * @returns {Promise<{error: string}|void>} {error: message} on validation or DB failure, or redirect to the request view page on success
+ */
+default: async ({ params, request }) => {
 		const data = await request.formData();
 		const patientId = (data.get('patientId') ?? '').toString().trim();
 		const clinicalContext = (data.get('clinicalContext') ?? '').toString().trim();

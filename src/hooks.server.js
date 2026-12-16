@@ -3,7 +3,12 @@ import { redirect } from '@sveltejs/kit';
 
 const PUBLIC_ROUTES = new Set(['/login', '/logout']);
 
-/** @type {import('@sveltejs/kit/hooks').Handle} */
+/**
+ * Global request hook: whitelists public routes, otherwise requires a valid
+ * sessionid cookie and attaches the session to `event.locals.session`.
+ * @param {{ event: import('@sveltejs/kit').RequestEvent, resolve: (event: import('@sveltejs/kit').RequestEvent) => Promise<Response> }} args - SvelteKit hook arguments
+ * @returns {Promise<Response>} the resolved response, or throws a 303 redirect to /login when not authenticated
+ */
 export async function handle({ event, resolve }) {
     let sessid = event.cookies.get('sessionid');
     // if public route

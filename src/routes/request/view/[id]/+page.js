@@ -1,5 +1,10 @@
 import { error } from '@sveltejs/kit';
 
+/**
+ * /request/view/[id] - a single request
+ * @param {{ fetch: (input: string) => Promise<Response>, params: {id: string} }} context
+ * @returns {Promise<{data: LabRequest}>} the request; returns 404 if it does not exist
+ */
 export const load = async({ fetch, params }) => {
     const res = await fetch(`/api/requests/get/${params.id}`);
     const item = await res.json();

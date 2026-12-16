@@ -1,15 +1,13 @@
 import { createRequest } from "#lib/DataController.js";
 import { redirect } from "@sveltejs/kit";
 
-export const load = ({ locals }) => {
-	console.log(locals);
-	return {
-		 session: locals.session
-	};
-};
-
 export const actions = {
-	default: async ({ locals, request }) => {
+	/**
+ * POST /request/new - create a lab request
+ * @param {{ locals: {session: {username: string}}, request: Request }} context
+ * @returns {Promise<{error: string}|void>} {error: message} on validation or DB failure, or redirect to /request on success
+ */
+default: async ({ locals, request }) => {
 		const data = await request.formData();
 		const patientId = (data.get('patientId') ?? '').toString().trim();
 		const clinicalContext = (data.get('clinicalContext') ?? '').toString().trim();
@@ -22,11 +20,11 @@ export const actions = {
 		try {
 			const id = await createRequest(patientId, clinicalContext, requestingUser);
 			console.log(`created request ${id}`);
-			redirect(303, '/request');
 		}
 		catch (e) {
 			console.error(e);
 			return { error: e.message };
 		}
+		redirect(303, '/request');
 	}
 };

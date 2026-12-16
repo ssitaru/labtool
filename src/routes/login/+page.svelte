@@ -1,5 +1,4 @@
 <script>
-	/** @type {import('./$types').PageProps} */
 	let { form } = $props();
 </script>
 

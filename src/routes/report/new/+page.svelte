@@ -5,6 +5,9 @@
 </script>
 
 <h1>New Report</h1>
+{#if data.data.length === 0}
+    <p>No open requests available - create a request first.</p>
+{/if}
 <form method="POST">
     <label>
         Request ID: <select name="requestId">
