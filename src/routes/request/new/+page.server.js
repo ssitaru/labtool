@@ -19,7 +19,6 @@ default: async ({ locals, request }) => {
 
 		try {
 			const id = await createRequest(patientId, clinicalContext, requestingUser);
-			console.log(`created request ${id}`);
 		}
 		catch (e) {
 			console.error(e);

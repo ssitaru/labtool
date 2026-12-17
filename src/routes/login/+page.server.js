@@ -9,7 +9,6 @@ export const actions = {
  */
 default: async ({cookies, request}) => {
         const data = await request.formData();
-        console.log(data);
         try {
             const sess = performLogIn(data.get('username'), data.get('password'));
             cookies.set('sessionid', sess.sessionid);

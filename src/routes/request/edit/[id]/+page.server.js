@@ -19,11 +19,11 @@ default: async ({ params, request }) => {
 			const affectedRows = await updateRequest(params.id, patientId, clinicalContext);
 			if (affectedRows === 0) return { error: `request ${params.id} not found` };
 			console.log(`updated request ${params.id}`);
-			redirect(303, `/request/view/${params.id}`);
 		}
 		catch (e) {
 			console.error(e);
 			return { error: e.message };
 		}
+		redirect(303, `/request/view/${params.id}`);
 	}
 };

@@ -7,7 +7,7 @@ const databaseUrl = process.env.DATABASE_URL || '';
 
 /**
  * Open a new MySQL connection using the configured connection string in .env
- * @returns {Promise<PoolConnection>} a resolved MySQL connection
+ * @returns {Promise<mysql.Connection>} a resolved MySQL connection
  */
 function connect()
 {
@@ -24,6 +24,7 @@ export async function getAllRequestsWithReports()
     const [results] = await connection.query(
         'SELECT LabRequest.*,LabReport.id as reportId FROM LabRequest LEFT JOIN LabReport on (LabRequest.id = LabReport.requestId)'
     );
+    await connection.end();
     return results;
 }
 
@@ -39,6 +40,7 @@ export async function getRequest(v_id)
         'SELECT * FROM LabRequest WHERE id = ?',
         [v_id]
     );
+    await connection.end();
     return results;
 }
 
@@ -56,6 +58,7 @@ export async function createRequest(v_patientId, v_clinicalContext, v_requesting
         'INSERT INTO LabRequest (patientId, clinicalContext, requestingUser) VALUES (?, ?, ?)',
         [v_patientId, v_clinicalContext, v_requestingUser]
     );
+    await connection.end();
     return result.insertId;
 }
 
@@ -73,6 +76,7 @@ export async function updateRequest(v_id, v_patientId, v_clinicalContext)
         'UPDATE LabRequest SET patientId = ?, clinicalContext = ? WHERE id = ?',
         [v_patientId, v_clinicalContext, v_id]
     );
+    await connection.end();
     return result.affectedRows;
 }
 
@@ -98,11 +102,13 @@ export async function deleteRequest(v_id)
             [v_id]
         );
         await connection.commit();
+        await connection.end();
         return result.affectedRows;
     }
     catch (e)
     {
         await connection.rollback();
+        await connection.end();
         throw e;
     }
 }
@@ -117,6 +123,7 @@ export async function getAllReports()
     const [results] = await connection.query(
         'SELECT * FROM LabReport'
     );
+    await connection.end();
     return results;
 }
 
@@ -132,6 +139,7 @@ export async function getReport(v_id)
         'SELECT * FROM LabReport WHERE id = ?',
         [v_id]
     );
+    await connection.end();
     return results;
 }
 
@@ -149,6 +157,7 @@ export async function createReport(v_status, v_reportText, v_requestId)
         'INSERT INTO LabReport (status, reportText, requestId, resultTimestamp) VALUES (?, ?, ?, now())',
         [v_status, v_reportText, v_requestId]
     );
+    await connection.end();
     return result.insertId;
 }
 
@@ -166,6 +175,7 @@ export async function updateReport(v_id, v_status, v_reportText)
         'UPDATE LabReport SET status = ?, reportText = ?, resultTimestamp = NOW() WHERE id = ?',
         [v_status, v_reportText, v_id]
     );
+    await connection.end();
     return result.affectedRows;
 }
 
@@ -181,5 +191,6 @@ export async function deleteReport(v_id)
         'DELETE FROM LabReport WHERE id = ?',
         [v_id]
     );
+    await connection.end();
     return result.affectedRows;
 }
